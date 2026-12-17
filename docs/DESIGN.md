@@ -1,102 +1,83 @@
 ---
 version: alpha
-name: TODO nombre de la app
-description: TODO una frase sobre cómo debe sentirse la interfaz (por ejemplo, "clara y tranquila, para estudiantes con prisa").
+name: Gates N Fences
+description: Elegante y sobria, como un estudio de arquitectura.
 colors:
-  primary: "#8f0000"
+  primary: "#17221c"
   on-primary: "#ffffff"
-  surface: "#ffffff"
-  surface-alt: "#f6f1f1"
-  on-surface: "#222222"
-  on-surface-muted: "#555555"
-  line: "#cccccc"
-  success: "#2e7d32"
-  error: "#c62828"
-  focus: "#1565c0"
-  frame: "#222222"
-  backdrop: "#e6e6e6"
+  accent: "#e9bd69"
+  accent-on-dark: "#efc878"
+  accent-on-light: "#8a5e18"
+  surface: "#f5f3ee"
+  surface-alt: "#ffffff"
+  on-surface: "#17221c"
+  on-surface-muted: "#526057"
+  line: "#c9c8c1"
+  error: "#b3261e"
+  focus: "#b07a1f"
 typography:
-  title:
-    fontFamily: Arial
-    fontSize: 24px
-    fontWeight: 700
-    lineHeight: 1.25
+  display:
+    fontFamily: Libre Caslon Display
+    fontSize: 42px a 80px según la pantalla
+    lineHeight: 0.96
   body:
-    fontFamily: Arial
-    fontSize: 18px
-    fontWeight: 400
-    lineHeight: 1.5
+    fontFamily: DM Sans
+    fontSize: 14px a 18px
+    lineHeight: 1.75
   label:
-    fontFamily: Arial
-    fontSize: 16px
+    fontFamily: DM Sans
+    fontSize: 11px
     fontWeight: 700
-    lineHeight: 1.3
 rounded:
-  sm: 4px
-  md: 8px
-  frame: 44px
+  md: 0px
 spacing:
-  xs: 4px
-  sm: 8px
-  md: 16px
-  lg: 24px
-  xl: 32px
   touch-target: 44px
 components:
-  button-primary:
+  button-gold:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-surface}"
+    height: 50px
+  button-dark:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    height: 48px
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.md}"
-    padding: 16px
-  phone-frame:
-    backgroundColor: "{colors.backdrop}"
-    borderColor: "{colors.frame}"
-    rounded: "{rounded.frame}"
-    width: 390px
-    height: 844px
-    border: 12px
+    height: 50px
 ---
 
 # DESIGN.md
 
-Sistema visual de la app, en el formato [DESIGN.md](https://github.com/google-labs-code/design.md). El agente lo lee antes de escribir CSS. Los valores del encabezado son los normativos y deben coincidir con `css/tokens.css`.
-
-TODO: reemplacen los valores de ejemplo del encabezado por los de su Figma (en Figma: seleccionar un elemento → panel derecho → Fill, Text y Auto layout). Los de ejemplo son los colores de la UDLA.
+Sistema visual de la app. Los valores salen del código del prototipo de Figma Make y están en `app/src/index.css` y `app/src/App.tsx`.
 
 ## Overview
 
-TODO: cómo debe sentirse la interfaz y para quién (de su persona).
+Verde muy oscuro, crema y dorado, con títulos grandes en serifa y fotos amplias. Todo con esquinas rectas. TODO: relacionarlo con su persona en una frase.
 
 ## Colors
 
-TODO: para qué se usa cada color (por ejemplo, "primary solo para el botón principal de cada pantalla"). Revisen el contraste del texto con [WebAIM](https://webaim.org/resources/contrastchecker/): 4,5:1 como mínimo.
+- **Verde oscuro (`primary`):** texto, secciones oscuras y botón de enviar.
+- **Dorado (`accent`):** botón principal y franjas de llamada a la acción, siempre con texto oscuro encima.
+- **Dorado oscuro (`accent-on-light`):** etiquetas pequeñas sobre fondo crema.
+- **Crema (`surface`):** fondo general. El blanco es para tarjetas y formulario.
 
 ## Typography
 
-TODO: qué tipografía usa su Figma y en qué tamaños. Si es de Google Fonts, el agente la carga desde `index.html`; si no, usen Arial.
+Libre Caslon Display para títulos y DM Sans para el resto, las dos de Google Fonts. Las etiquetas del prototipo miden entre 8 y 11 px, menos de los 16 px que recomienda el curso. Se conservaron por fidelidad, y "Easy reading" sube todo el texto a 18 px o más.
 
 ## Layout
 
-Celular primero (390 px de ancho), una columna.
-
-**Vista:** TODO: elijan una y borren la otra.
-
-- `todas`: su Figma tiene versión de computador o la app debe verse bien en los dos. Describan cómo cambia en escritorio.
-- `celular`: su Figma es solo de teléfono. No se diseña versión de escritorio: en el computador la app se ve dentro de un marco de celular (`phone-frame`). Se activa con `data-vista="celular"` en la etiqueta `<html>` de `index.html`.
+**Vista:** `todas`. En celular es una columna. En computador, las categorías van en 3 columnas, el catálogo en 4 y el estimado pone la selección al costado.
 
 ## Components
 
-TODO: botones, tarjetas, campos y mensajes de su Figma, con sus estados (normal, presionado, desactivado, error).
+- **Botón:** 50 px de alto, dorado, oscuro o solo con borde.
+- **Pestaña:** 44 px de alto. La activa tiene fondo oscuro.
+- **Tarjeta de producto:** foto, tipo, nombre y "View products".
+- **Opción del estimado:** la elegida tiene borde dorado y el círculo lleno.
+- **Campo:** 50 px de alto, con borde dorado al escribir.
+- **Barra inferior:** aviso del proyecto y botón "Easy reading".
 
 ## Do's and Don'ts
 
-- Sí: un solo botón principal por pantalla.
-- Sí: objetivos táctiles de 44 px o más y letra de 16 px o más.
-- No: comunicar algo solo con color (agregar texto o ícono).
-- TODO: sus propias reglas.
+- Sí: texto oscuro sobre dorado.
+- Sí: objetivos táctiles de 44 px o más.
+- No: comunicar algo solo con color.
+- No: esquinas redondeadas.

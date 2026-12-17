@@ -2,7 +2,7 @@
 
 ## Nombre de la aplicación
 
-TODO: el nombre que aparece en su Figma.
+Gates N Fences.
 
 ## El problema
 
@@ -10,7 +10,7 @@ TODO: en dos o tres frases, qué intenta hacer el usuario, dónde lo hace hoy y 
 
 ## La interfaz original
 
-- **Qué es:** TODO: sitio, app o máquina, con su enlace si existe.
+- **Qué es:** sitio web de L.A. Ornamental Corp. (Miami), que vende portones, abridores, cercas y barandas: https://www.gatesnfences.com/index.html
 - **Tarea principal que evaluamos:** TODO: la tarea de las pruebas del P2 (por ejemplo, "reservar un cubículo para hoy").
 - **Captura:** TODO: subir a `docs/figma/original.png` y enlazarla aquí: `![Interfaz original](figma/original.png)`
 
@@ -26,4 +26,7 @@ Los cinco puntos del Progreso 3 (no se cambian):
 
 ## Fuera de alcance
 
-TODO: lo que deciden no construir (por ejemplo, inicio de sesión real o pagos), para que el agente no lo agregue.
+- Envío real de la solicitud a la empresa. La app la guarda en el navegador y lo avisa.
+- Pagos e inicio de sesión.
+- Precios reales. Los rangos y descuentos son de ejemplo.
+- Catálogo completo del sitio original. Se incluyen 12 productos en 3 categorías.
