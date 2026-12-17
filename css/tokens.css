@@ -1,0 +1,45 @@
+/* Variables de diseño. Salen de docs/DESIGN.md: si cambian un valor, cámbienlo en los dos.
+   Los componentes usan estas variables; no escriban colores ni tamaños sueltos en estilos.css. */
+:root {
+  /* Colores */
+  --color-primary: #8f0000;
+  --color-on-primary: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f6f1f1;
+  --color-on-surface: #222222;
+  --color-on-surface-muted: #555555;
+  --color-line: #cccccc;
+  --color-success: #2e7d32;
+  --color-error: #c62828;
+  --color-focus: #1565c0;
+
+  /* Tipografía */
+  --font-family: Arial, Helvetica, sans-serif;
+  --font-size-title: 24px;
+  --font-size-body: 18px;
+  --font-size-label: 16px;
+  --font-weight-bold: 700;
+  --line-height-title: 1.25;
+  --line-height-body: 1.5;
+
+  /* Radios */
+  --rounded-sm: 4px;
+  --rounded-md: 8px;
+
+  /* Espaciado */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --touch-target: 44px;
+  --content-width: 640px;
+
+  /* Marco de celular (solo con data-vista="celular", en pantallas anchas) */
+  --color-frame: #222222;
+  --color-backdrop: #e6e6e6;
+  --frame-width: 390px;
+  --frame-height: 844px;
+  --frame-border: 12px;
+  --rounded-frame: 44px;
+}

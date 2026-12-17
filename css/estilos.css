@@ -1,0 +1,94 @@
+/* Estilos base: accesibles y pensados primero para el celular (390 px).
+   Solo usan las variables de tokens.css. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+}
+
+header.barra {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: var(--space-md);
+}
+header.barra h1 { margin: 0; font-size: var(--font-size-title); line-height: var(--line-height-title); }
+
+main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+/* Solo se ve la pantalla activa (la elige js/app.js según el #/nombre de la URL). */
+section[data-pantalla] { display: none; }
+section[data-pantalla].activa { display: block; }
+
+h2 { font-size: var(--font-size-title); line-height: var(--line-height-title); margin: var(--space-sm) 0 var(--space-md); }
+
+/* Botones y enlaces con forma de botón: objetivo táctil de 44 px o más. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--rounded-md);
+  font-family: inherit;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+.boton.principal { background: var(--color-primary); color: var(--color-on-primary); }
+.boton:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.tarjeta {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-line);
+  border-radius: var(--rounded-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.aviso { padding: var(--space-md); border-radius: var(--rounded-md); border: 1px solid var(--color-line); }
+.aviso.exito { border-color: var(--color-success); }
+.aviso.error { border-color: var(--color-error); }
+
+.acciones { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+
+/* Foco visible para quien usa teclado. */
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+h2[tabindex="-1"]:focus { outline: none; }
+
+/* Escritorio: más aire, misma columna. */
+@media (min-width: 900px) {
+  main { padding: var(--space-xl); }
+}
+
+/* Vista solo celular (data-vista="celular" en <html>), para apps que en Figma son solo de teléfono.
+   En el celular no cambia nada. En una pantalla ancha (el computador del laboratorio) la app se ve
+   dentro de un marco de 390 px, así se puede abrir y probar en los dos sin diseñar una versión de escritorio.
+   Ojo: dentro del marco usen position: sticky (no fixed) para barras de arriba o de abajo. */
+@media (min-width: 600px) {
+  html[data-vista="celular"] {
+    background: var(--color-backdrop);
+    overflow: hidden; /* el que se desplaza es el marco, no la página */
+  }
+  html[data-vista="celular"] body {
+    width: calc(var(--frame-width) + 2 * var(--frame-border));
+    height: min(var(--frame-height), calc(100vh - 2 * var(--space-lg)));
+    margin: var(--space-lg) auto;
+    overflow-y: auto;
+    scrollbar-width: none; /* como en un celular: sin barra que le quite ancho a los 390 px */
+    border: var(--frame-border) solid var(--color-frame);
+    border-radius: var(--rounded-frame);
+  }
+}
